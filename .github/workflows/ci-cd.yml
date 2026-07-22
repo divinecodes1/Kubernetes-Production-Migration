@@ -1,0 +1,32 @@
+name: build-and-deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Validate Python syntax
+        run: python -m compileall apps
+      - name: Lint Helm chart
+        run: |
+          helm lint helm/microservices
+      - name: Build container images
+        run: |
+          docker build -t ${{ secrets.REGISTRY }}/gateway:${{ github.sha }} ./apps/gateway
+          docker build -t ${{ secrets.REGISTRY }}/user-service:${{ github.sha }} ./apps/user-service
+          docker build -t ${{ secrets.REGISTRY }}/order-service:${{ github.sha }} ./apps/order-service
+      - name: Deploy to AKS
+        if: ${{ secrets.REGISTRY != '' }}
+        run: |
+          echo "Deployment step placeholder for AKS"
+          echo "Use helm upgrade --install or your deployment pipeline here"

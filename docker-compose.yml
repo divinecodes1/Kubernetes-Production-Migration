@@ -1,0 +1,29 @@
+version: '3.9'
+
+services:
+  gateway:
+    build:
+      context: ./apps/gateway
+    container_name: aks-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: 8000
+
+  user-service:
+    build:
+      context: ./apps/user-service
+    container_name: aks-user-service
+    ports:
+      - "8001:8001"
+    environment:
+      PORT: 8001
+
+  order-service:
+    build:
+      context: ./apps/order-service
+    container_name: aks-order-service
+    ports:
+      - "8002:8002"
+    environment:
+      PORT: 8002

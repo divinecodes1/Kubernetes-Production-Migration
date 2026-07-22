@@ -1,0 +1,11 @@
+server:
+  service:
+    type: LoadBalancer
+  persistentVolume:
+    enabled: false
+
+alertmanager:
+  enabled: false
+
+pushgateway:
+  enabled: false

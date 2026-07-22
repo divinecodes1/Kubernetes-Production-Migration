@@ -1,0 +1,53 @@
+replicaCount: 3
+
+image:
+  repository: yourregistry.azurecr.io
+  tag: latest
+  pullPolicy: Always
+
+nameOverride: ""
+fullnameOverride: ""
+
+services:
+  gateway:
+    name: gateway
+    port: 8000
+    targetPort: 8000
+  userService:
+    name: user-service
+    port: 8001
+    targetPort: 8001
+  orderService:
+    name: order-service
+    port: 8002
+    targetPort: 8002
+
+service:
+  type: LoadBalancer
+  annotations: {}
+
+ingress:
+  enabled: false
+  className: nginx
+  annotations:
+    kubernetes.io/ingress.class: nginx
+  hosts:
+    - host: migration.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+secrets:
+  enabled: false
+  registryServer: yourregistry.azurecr.io
+  registryUsername: ""
+  registryPassword: ""
+  dockerconfigjson: ""

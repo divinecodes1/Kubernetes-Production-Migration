@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "microservices.fullname" . }}
+  labels:
+    {{- include "microservices.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  selector:
+    app.kubernetes.io/name: {{ include "microservices.name" . }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+  ports:
+    - name: gateway
+      port: {{ .Values.services.gateway.port }}
+      targetPort: {{ .Values.services.gateway.targetPort }}
+    - name: user-service
+      port: {{ .Values.services.userService.port }}
+      targetPort: {{ .Values.services.userService.targetPort }}
+    - name: order-service
+      port: {{ .Values.services.orderService.port }}
+      targetPort: {{ .Values.services.orderService.targetPort }}
